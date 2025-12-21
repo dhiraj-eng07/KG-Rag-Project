@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kg-rag"
+version = "0.1.0"
+description = "Knowledge Graph Augmented Retrieval-Augmented Generation"
+readme = "README.md"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "networkx>=3.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.7.0",
+    "jupyter>=1.0.0",
+]
+llm = [
+    "openai>=1.0.0",
+    "anthropic>=0.8.0",
+    "sentence-transformers>=2.2.0",
+]
+vector = [
+    "chromadb>=0.4.0",
+    "qdrant-client>=1.6.0",
+]
+full = [
+    "kg-rag[dev]",
+    "kg-rag[llm]",
+    "kg-rag[vector]",
+]
+
+[project.urls]
+Homepage = "https://github.com/FrugalX/KG-RAG"
+Repository = "https://github.com/FrugalX/KG-RAG.git"
+Issues = "https://github.com/FrugalX/KG-RAG/issues"
+
+[tool.black]
+line-length = 88
+target-version = ['py39']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "domains": {
+    "story": {
+      "description": "Storytelling and narrative knowledge graph",
+      "node_labels": {
+        "Character": "Person or entity with agency in the story",
+        "Event": "Significant occurrence or happening",
+        "Location": "Physical or conceptual place",
+        "Artifact": "Object with narrative significance",
+        "Arc": "Narrative structure or plotline"
+      },
+      "edge_labels": {
+        "relationship": "Connection between characters",
+        "participates_in": "Character involvement in event",
+        "causes": "Event leads to another event",
+        "occurs_at": "Event location",
+        "uses": "Character employs artifact",
+        "belongs_to_arc": "Event part of narrative arc",
+        "foreshadows": "Event hints at future event"
+      }
+    },
+    "scientific": {
+      "description": "Scientific research knowledge graph",
+      "node_labels": {
+        "Gene": "DNA sequence with functional role",
+        "Protein": "Molecular machine with biological function",
+        "Chemical": "Molecular compound",
+        "Disease": "Medical condition or pathology",
+        "Pathway": "Biological process or mechanism",
+        "Paper": "Scientific publication"
+      },
+      "edge_labels": {
+        "encodes": "Gene produces protein",
+        "interacts_with": "Molecular interaction",
+        "inhibits": "Reduces activity",
+        "activates": "Increases activity",
+        "associated_with": "Statistical correlation",
+        "involved_in": "Participation in process",
+        "cites": "Reference to other paper",
+        "reports_on": "Paper discusses entity"
+      }
+    },
+    "workflow": {
+      "description": "Workflow and orchestration knowledge graph",
+      "node_labels": {
+        "Task": "Unit of work or computation",
+        "DataAsset": "Data input or output",
+        "Schedule": "Temporal execution plan",
+        "Condition": "Logical gate or trigger"
+      },
+      "edge_labels": {
+        "depends_on": "Task requires another task",
+        "produces": "Task creates data asset",
+        "consumes": "Task uses data asset",
+        "triggers": "Schedule initiates task",
+        "enables": "Condition allows execution"
+      }
+    }
+  },
+  "constraints": {
+    "structural": {
+      "no_self_edges": true,
+      "no_duplicate_edges": true,
+      "max_degree": 1000
+    },
+    "semantic": {
+      "type_inference": true,
+      "consistency_checking": true
+    }
+  }
+}

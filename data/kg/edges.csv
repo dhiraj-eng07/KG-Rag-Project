@@ -1,0 +1,2 @@
+source,target,relation_type,weight,confidence
+1,2,relates_to,1.0,0.9

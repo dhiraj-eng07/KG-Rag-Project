@@ -1,0 +1,72 @@
+# KG-RAG Configuration
+version: "0.1.0"
+
+# Graph Engine Configuration
+graph_engine:
+  default_schema:
+    allowed_node_labels: []
+    allowed_edge_labels: []
+    edge_label_constraints: []
+    required_props: {}
+  validation:
+    check_structure: true
+    check_semantics: true
+    max_nodes: 10000
+    max_edges: 50000
+
+# KG-RAG Engine Configuration
+rag_engine:
+  expand_hops: 1
+  max_kg_nodes: 60
+  vector_k: 8
+  route_by_metadata: true
+  max_prompt_tokens: 4000
+  temperature: 0.1
+
+# Vector Store Configuration
+vector_store:
+  type: "chroma"  # chroma, qdrant, pinecone
+  persist_directory: "./data/vector_store"
+  collection_name: "kg_rag_embeddings"
+  embedding_dim: 384  # sentence-transformers/all-MiniLM-L6-v2
+  distance_metric: "cosine"
+
+# LLM Configuration
+llm:
+  provider: "openai"  # openai, anthropic, local
+  model: "gpt-4-turbo-preview"
+  temperature: 0.1
+  max_tokens: 2000
+  api_key: ${OPENAI_API_KEY}
+
+# Domain Wrappers
+wrappers:
+  story:
+    node_labels: ["Character", "Event", "Location", "Artifact", "Arc"]
+    edge_labels: ["relationship", "participates_in", "causes", "occurs_at", "uses", "belongs_to_arc", "foreshadows"]
+  
+  scientific:
+    node_labels: ["Gene", "Protein", "Chemical", "Disease", "Pathway", "Paper"]
+    edge_labels: ["encodes", "interacts_with", "inhibits", "activates", "associated_with", "involved_in", "cites", "reports_on"]
+  
+  workflow:
+    node_labels: ["Task", "DataAsset", "Schedule", "Condition"]
+    edge_labels: ["depends_on", "produces", "consumes", "triggers", "enables"]
+
+# Agentic Ingestion
+agentic_ingestion:
+  extraction_mode: "llm"  # llm, hybrid, rule
+  validate: true
+  enrich_vectors: true
+  max_docs_per_batch: 10
+  llm_extractor:
+    model: "gpt-4-turbo-preview"
+    temperature: 0.1
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/kg_rag.log"
+  max_size_mb: 100
+  backup_count: 5

@@ -1,0 +1,3 @@
+node_id,label,name,description,embedding
+1,Entity,Example Entity,A sample entity for demonstration,
+2,Concept,Test Concept,A test concept node,
